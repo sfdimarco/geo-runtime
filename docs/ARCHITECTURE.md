@@ -1,7 +1,7 @@
 # geo-runtime — architecture
 
 **The `.geo` binary is not an asset an engine loads. It is the thing that
-executes.** A 2,320-byte program describes a character; a 59,732-byte WASM
+executes.** A 2,320-byte program describes a character; a 64,031-byte WASM
 kernel expands it into a 305 KiB mesh, at 0.20 ms a frame, into memory the GPU
 reads directly. There is no scene graph, no allocator, no import table, and no
 step where the decoded output is copied into a draw buffer — because the decode
@@ -34,7 +34,7 @@ inside that band, and nothing wider.
 | build the same 5,787-vertex character | 1.960 ms | **0.195 ms** mean · 0.265 ms worst | **10.0×** ¹ |
 | the program that describes it | — | **2,320 bytes** | |
 | the mesh it expands to | — | 305 KiB · 10,600 tris | **135× expansion** |
-| kernel size | ~1 MB page | **59,732 B**, 0 imports | |
+| kernel size | ~1 MB page | **64,031 B**, 0 imports | |
 | geometry identical to the oracle | — | 14 times along the plan, 0 index mismatches | worst Δ **8.2e-7** (6.9 ULP) |
 | linear memory growth across a run | — | **0 pages** (257 → 257) | |
 

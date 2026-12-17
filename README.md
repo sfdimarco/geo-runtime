@@ -74,7 +74,7 @@ the single file is a build artifact, not a constraint.
 | stored-baseline ratio, that run | **10.2×** — not the current claim; the gate the plan named was 1.93 ms |
 | same-run ratio vs `gcBuildForm` | **7.0× and 7.5×** (band **6–10×**) |
 | validation | identical to GeoV at 14 times along the plan · 0 index mismatches |
-| the bound | 4,000 mutated programs · 736 accepted and executed · 0 traps, 0 overruns |
+| the bound | 4,000 mutated programs · 732 accepted and executed · 0 traps, 0 overruns |
 
 ⚠ **The 10.2× row divides a build time by a stored baseline**, measured once in
 BENCH-002 (`BASELINE_MS` in `bench/sprint1.mjs`), not re-measured in that run, so
@@ -160,7 +160,7 @@ harness is never told what it was built from, it asks.
 ⚠⚠ **MCP does not make tokens cheaper.** An argument is a token wherever it
 arrives. What is cheap is the *shape*: a statement in, a **summary** out. Every
 tool refuses to return a mesh buffer — `geo_build` produces 46,296 floats and
-reports a short summary (14 numbers). `geo_render` is the one deliberate exception, and it
+reports a short summary: the header, each frame's vertex and index counts, and a ceiling check. `geo_render` is the one deliberate exception, and it
 returns a rendered picture, never geometry.
 
 ⭐ **The five that answer in numbers could not SEE.** A wide contact sheet said
