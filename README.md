@@ -73,6 +73,7 @@ the single file is a build artifact, not a constraint.
 | GeoV `gcBuildForm`, same mesh | 1.960 ms (stored BENCH-002 baseline) |
 | stored-baseline ratio, that run | **10.2×** — not the current claim; the gate the plan named was 1.93 ms |
 | same-run ratio vs `gcBuildForm` | **7.0× and 7.5×** (band **6–10×**) |
+| rerun, Dec 17 2026 (Ryzen 7 3700X) | **7.3×** over 15 rounds (6.5×–7.5×): 0.217 ms vs 1.574 ms, same 5,787-vertex mesh |
 | validation | identical to GeoV at 14 times along the plan · 0 index mismatches |
 | the bound | 4,000 mutated programs · 732 accepted and executed · 0 traps, 0 overruns |
 
