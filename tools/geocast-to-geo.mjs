@@ -201,7 +201,12 @@ export function compile(doc, res = {}) {
       if (d.to)   { mask |= 4;  const n = endNorm(d.to);   [n.r, n.az, n.y].forEach((v, j) => poses.writeFloatLE(v, b + 28 + j * 4)); }
       if (d.w !== undefined)     { mask |= 8;  poses.writeFloatLE(+d.w, b + 40); }
       if (d.taper !== undefined) { mask |= 16; poses.writeFloatLE(+d.taper, b + 44); }
-      if (d.off !== undefined)   { mask |= 32; if (d.off) mask |= 0; }
+      // ⚠ bit5 can only say OFF — the channel has no slot for the value, so
+      //   `off: false` used to encode as `off: true`. Refused until it has one.
+      if (d.off !== undefined) {
+        if (d.off !== true) refuse(`pose "${name}" setting off: ${JSON.stringify(d.off)} on part "${id}" — v0 poses can only switch a part OFF`);
+        mask |= 32;
+      }
       poses.writeUInt8(mask, b);
     }
   });

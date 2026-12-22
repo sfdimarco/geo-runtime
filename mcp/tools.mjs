@@ -34,6 +34,17 @@ const REJECTION = {
 };
 
 const abs = (p) => (path.isAbsolute(p) ? p : path.join(ROOT, p));
+// ⚠ An agent chooses out_path, and the write makes its folders and replaces
+//   whatever is there. Holding it to the extension the tool actually writes
+//   means a confused or injected call cannot overwrite a script, a config or a
+//   dotfile with a .geo binary or a PNG.
+const outAbs = (p, exts) => {
+  const a = abs(p);
+  if (!exts.includes(path.extname(a).toLowerCase())) {
+    throw new Error(`out_path must end in ${exts.join(' or ')} — got ${JSON.stringify(p)}`);
+  }
+  return a;
+};
 
 /** Accept a .geocast as an inline object or a path, and say which. */
 function readCast({ cast, cast_path }) {
@@ -81,7 +92,7 @@ export async function geo_compile(args = {}) {
 
   let written = null;
   if (args.out_path) {
-    written = abs(args.out_path);
+    written = outAbs(args.out_path, ['.geo']);
     fs.mkdirSync(path.dirname(written), { recursive: true });
     fs.writeFileSync(written, bin);
   }
@@ -279,6 +290,7 @@ export async function geo_inspect(args = {}) {
 // ═══ geo_look — Jev looks at the program (see mcp/look.mjs) ═══════════════════
 export async function geo_look(args = {}) {
   const { look } = await import('./look.mjs');
+  if (args.out_path) outAbs(args.out_path, ['.png']);
   return look(args, { readCast, abs });
 }
 
@@ -286,6 +298,7 @@ export async function geo_look(args = {}) {
 export async function geo_squint(args = {}) {
   const { look } = await import('./look.mjs');
   const scene = args.legend === 'scene';
+  if (args.out_path) outAbs(args.out_path, ['.png']);
   const r = await look({ ...args, presets: args.presets ?? (scene ? [] : undefined), questions: {}, dry_run: true,
     include_grid: args.include_grid ?? true, out_path: args.out_path ?? 'bench/results/look/squint.png' }, { readCast, abs });
   delete r.question_count; delete r.transport;
@@ -296,7 +309,7 @@ export async function geo_squint(args = {}) {
 export async function geo_render(args = {}) {
   const { render } = await import('../tools/render.mjs');
   const gif = !!args.gif;
-  const out = abs(args.out_path ?? (gif ? 'bench/results/render.gif' : 'bench/results/render.png'));
+  const out = outAbs(args.out_path ?? (gif ? 'bench/results/render.gif' : 'bench/results/render.png'), [gif ? '.gif' : '.png']);
 
   let from, opts;
   if (args.geo_path) { opts = { geoPath: abs(args.geo_path) }; from = abs(args.geo_path); }
@@ -378,7 +391,7 @@ export async function geo_ab(args = {}) {
     window: args.window ?? null,
     cell: args.cell ?? [300, 400],
     gif: !!args.gif, fps: args.fps ?? 10,
-    out: args.out_path ? abs(args.out_path) : null,
+    out: args.out_path ? outAbs(args.out_path, [args.gif ? '.gif' : '.png']) : null,
   });
   if (!r.ok) return r;
   const png = fs.readFileSync(r.out);
@@ -404,7 +417,7 @@ export async function geo_sweep(args = {}) {
       window: args.window ?? null,
       cell: args.cell ?? [220, 300], cols: args.cols ?? 6,
       reference: args.reference !== false, res: args.res,
-      out: args.out_path ? abs(args.out_path) : null,
+      out: args.out_path ? outAbs(args.out_path, ['.png']) : null,
     });
   } catch (e) {
     // ⚠ a bad AXIS is a question about the cast, not a crash. Say which.
