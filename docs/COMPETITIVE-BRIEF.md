@@ -181,7 +181,7 @@ v36's existing JavaScript — is roughly an afternoon of work, with no new forma
 and no rewrite.** An older single-machine exploratory measurement
 (`bench/baseline/`) printed **3.5×** for that change and **10.5×** for the
 Rust/WASM rebuild. Those figures are not the current claim. Same-run A/C on the
-5,787-vertex character is **7.0× and 7.5×** (band **6–10×**) against GeoV
+5,787-vertex character is **7.0× and 7.5×** against GeoV
 `gcBuildForm`. The sentence that the arena was two-thirds of the win is retired:
 the arena-alone share of the A−C gap measured about **0.43–0.47**. Any reader
 evaluating this should weigh the cheap alternative: the rebuild is a bet on the
@@ -219,7 +219,7 @@ Not a product. A **six-day, ground-up systems build** with:
   the fold rather than in a footnote.
 
 The strongest signal here is not the speedup. It is that **the same-run ~7×
-(7.0× and 7.5×, band 6–10×) is reported next to the fact that the build is now
+(7.0× and 7.5×) is reported next to the fact that the build is now
 14% of the CPU frame and the buffer upload is 84%** — the win named, the new
 bottleneck named in the same table, and the cheaper alternative that was never
 refused named in both documents.

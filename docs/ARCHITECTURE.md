@@ -1,7 +1,7 @@
 # geo-runtime — architecture
 
 **The `.geo` binary is not an asset an engine loads. It is the thing that
-executes.** A 2,320-byte program describes a character; a 64,031-byte WASM
+executes.** A 2,320-byte program describes a character; a 65,735-byte WASM
 kernel expands it into a 305 KiB mesh, at 0.20 ms a frame, into memory the GPU
 reads directly. There is no scene graph, no allocator, no import table, and no
 step where the decoded output is copied into a draw buffer — because the decode
@@ -22,10 +22,11 @@ the same input.
 
 **The number to cite is a same-run ratio.** On the 5,787-vertex character,
 geo-runtime against GeoV `gcBuildForm`, both timed in the same run, measured
-**7.5× and 7.0×**. Across runs the band is **6–10×**. Absolute milliseconds do
+**7.5× and 7.0×**. A rerun on Dec 17, 2026 gave **7.3×** over 15 rounds
+(6.5×–7.5×). Absolute milliseconds do
 not travel between machines; this ratio does, because both sides were timed
-together. That is the current claim: two same-run ratios on one character,
-inside that band, and nothing wider.
+together. That is the current claim: same-run ratios on one character, and
+nothing wider.
 
 ### A recorded run against a stored baseline — not the claim above
 
@@ -34,13 +35,13 @@ inside that band, and nothing wider.
 | build the same 5,787-vertex character | 1.960 ms | **0.195 ms** mean · 0.265 ms worst | **10.0×** ¹ |
 | the program that describes it | — | **2,320 bytes** | |
 | the mesh it expands to | — | 305 KiB · 10,600 tris | **135× expansion** |
-| kernel size | ~1 MB page | **64,031 B**, 0 imports | |
+| kernel size | ~1 MB page | **65,735 B**, 0 imports | |
 | geometry identical to the oracle | — | 14 times along the plan, 0 index mismatches | worst Δ **8.2e-7** (6.9 ULP) |
 | linear memory growth across a run | — | **0 pages** (257 → 257) | |
 
 ¹ One run. The GeoV time is a stored baseline from BENCH-002, not re-measured
 alongside, so this **10.0×** is not the current claim. Same-run ratios on this
-character are **7.0× and 7.5×**, inside a **6–10×** band. Other runs that divide
+character are **7.0× and 7.5×**. Other runs that divide
 a fresh build time by the stored 1.960 ms have printed between 6.0× and 10.2×.
 
 The gate the build plan named ahead of time was 1.93 ms. Worst case came in at
@@ -50,7 +51,7 @@ The gate the build plan named ahead of time was 1.93 ms. Worst case came in at
 
 Before writing any Rust, three variants of the same geometry pass were measured
 against each other on one machine (`bench/baseline/`, BENCH-002). The table is
-kept so the history is visible. It is **not** the investor claim.
+kept so the history is visible.
 
 | | ms | |
 |---|---|---|
@@ -182,7 +183,7 @@ logs to `bench/results/test-log/`.
 | **unit** (11 tests, ~1 s) | the logic that can be wrong *silently*: profile endpoints and clamping, bounds totality, every `load()` rejection code, determinism under NaN/±∞/±1e30, an unloaded VM emitting nothing, the arena counting instead of overrunning | pass |
 | **build** | cargo → wasm32-unknown-unknown → `.geo` asset → single-file `dist/` | pass |
 | **validate** (~5 s) | the VM against **GeoV's own `gcBuildForm`**, both running in one JS context, at 14 times along the plan including the beat boundary at 2.599/2.600 | identical vert/index/group counts · **0** index mismatches · worst Δ 8.2e-7 |
-| **fuzz** (~2 s) | the bound against 4,000 mutated programs across 9 strategies (byte-flip, header, counts, resolutions, offsets, ceiling, truncation, float storms, noise) | 736 accepted and executed · **0 traps · 0 overruns · 0 memory growth** |
+| **fuzz** (~2 s) | the bound against 4,000 mutated programs across 9 strategies (byte-flip, header, counts, resolutions, offsets, ceiling, truncation, float storms, noise) | 732 accepted and executed · **0 traps · 0 overruns · 0 memory growth** |
 | **sprint1** (~20 s) | reachability, three posed angles, and the number, in headless Chromium under SwiftShader | 9/9 |
 | **instrument** (~62 s) | the Sprint 0 pipe sweep and chart, with its own noise floor printed | pass |
 
@@ -229,7 +230,7 @@ Measured inside the frame, over 60 frames, at t = 0:
 | **CPU total** | **1.360** | |
 
 The build is about **7×** on the same-run ratio (**7.0× and 7.5×** measured;
-band **6–10×** — see §1) and is now a rounding error next to the upload of the
+see §1) and is now a rounding error next to the upload of the
 same 305 KiB. The next honest win is not more decode speed — it is not
 re-uploading a buffer whose topology never changes, and uploading only the
 vertex block that the pose actually moved. That work is named and not yet done.
@@ -333,5 +334,4 @@ Stated here rather than left for a reader to discover:
   single-machine exploratory measurement it was 3.5× for an afternoon, no
   format, no rewrite. Later same-run work retired the two-thirds reading
   (arena-alone share of the A−C gap ~**0.43–0.47**). It remains the honest
-  cheap alternative. The current speed claim is the same-run **7.0× and 7.5×**
-  (band **6–10×**).
+  cheap alternative. The current speed claim is the same-run **7.0× and 7.5×**.
