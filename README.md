@@ -6,7 +6,7 @@ that executes. Rust/WASM hosts it, WebGL2 displays it.
 **Sprint 0** · the instrument — a scoreboard exists before the engine does.
 **Sprint 1** · the slice — the dummy renders from the `.geo` binary, posed,
 at three angles. Building its 5,787 vertices takes about 0.2 ms; measured in the same run
-against GeoV's own builder, the ratio was 7.0× and 7.5× (band 6–10× across runs — see
+against GeoV's own builder, the ratio was 7.0× and 7.5× (see
 [the numbers](#sprint-1--the-numbers)).
 
 **v0.1** · a `hand` may carry a **profile**, so a foot that moves can be the
@@ -70,19 +70,15 @@ the single file is a build artifact, not a constraint.
 | the `.geo` program | **2,320 bytes** — 9 parts, 3 poses, 4 beats |
 | the mesh it expands to | 305 KiB · 5,787 verts · 10,600 tris · **135×** |
 | `geo_build` | **0.20 ms** mean, 0.21 ms worst |
-| GeoV `gcBuildForm`, same mesh | 1.960 ms (stored BENCH-002 baseline) |
-| stored-baseline ratio, that run | **10.2×** — not the current claim; the gate the plan named was 1.93 ms |
-| same-run ratio vs `gcBuildForm` | **7.0× and 7.5×** (band **6–10×**) |
+| same-run ratio vs `gcBuildForm` | **7.0× and 7.5×** |
 | rerun, Dec 17 2026 (Ryzen 7 3700X) | **7.3×** over 15 rounds (6.5×–7.5×): 0.217 ms vs 1.574 ms, same 5,787-vertex mesh |
-| validation | identical to GeoV at 14 times along the plan · 0 index mismatches |
+| validation | matches GeoV at 14 times along the plan · 0 index mismatches · worst vertex difference 8.2e-7 |
 | the bound | 4,000 mutated programs · 732 accepted and executed · 0 traps, 0 overruns |
 
-⚠ **The 10.2× row divides a build time by a stored baseline**, measured once in
-BENCH-002 (`BASELINE_MS` in `bench/sprint1.mjs`), not re-measured in that run, so
-that ratio depends on the machine: runs have printed between 6.0× (a fresh
-container, 2026-09-30) and 10.2×. The current claim is the same-run ratio —
-GeoV's `gcBuildForm` and this runtime timed together on the 5,787-vertex
-character — **7.0× and 7.5×**, inside a **6–10×** band.
+⚠ **`bench/sprint1.mjs` prints a different ratio.** It divides by a stored GeoV time
+(`BASELINE_MS`, 1.960 ms, from BENCH-002) that is not re-measured in that run, so its
+figure depends on the machine. The number to cite is the same-run ratio: GeoV's
+`gcBuildForm` and this runtime timed together on the 5,787-vertex character.
 
 ⭐ **Every frame lands exactly on the header's declared ceiling** — the bound is
 derived from the part counts, so it is tight rather than padded.
@@ -120,7 +116,7 @@ missing phase.
     crates/geokernel/src/
       arena.rs   the bounded arena. Permanent architecture.
       hello.rs   sprint 0's payload. No GeoV content. RES is THE constant.
-      mesh.rs    the geometry pass, validated byte-for-byte in BENCH-002.
+      mesh.rs    the geometry pass, validated in BENCH-002 (worst difference 6e-8).
                  Sprint 1 drives it from the .geo ISA.
     web/
       src/bridge.js   the zero-copy contract and the detach alarm

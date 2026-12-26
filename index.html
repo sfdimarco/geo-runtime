@@ -83,12 +83,12 @@ machine runs to bake the picture fresh, 135&times; smaller than what it produces
 
 <p>The recipe is not the interesting part. Normally a program says <em>&ldquo;keep going until
 you&rsquo;re done,&rdquo;</em> so the computer cannot know how much memory to reserve &mdash; it
-grabs some, fills it, throws it away, grabs more. That scrambling is where the time goes.
+grabs some, fills it, throws it away, grabs more. That scrambling costs time.
 So the language <strong>has no way to say &ldquo;keep going until.&rdquo;</strong> You can only
 write things whose size can be counted before execution starts. One allocation, chosen up
 front, never replaced.</p>
 
-<p><strong>The language was made weaker on purpose. That is the thing that made it fast.</strong></p>
+<p><strong>The language was made weaker on purpose. That is nearly half of what made it fast.</strong></p>
 
 <h2>Run it in your browser</h2>
 <div class="cards">
@@ -113,20 +113,18 @@ front, never replaced.</p>
 <div class="scroll">
 <table>
   <tr><th>Result</th><th></th></tr>
-  <tr class="win"><td>Mesh build, same run, vs GeoV <code>gcBuildForm</code> on the 5,787-vertex character</td><td class="win">7.0&times; and 7.5&times; (band 6&ndash;10&times;)</td></tr>
-  <tr><td>One recorded run against a stored GeoV baseline (not the claim above)</td><td>0.195 ms vs 1.960 ms &mdash; 10.0&times;</td></tr>
+  <tr class="win"><td>Mesh build, same run, vs GeoV <code>gcBuildForm</code> on the 5,787-vertex character</td><td class="win">7.0&times; and 7.5&times;</td></tr>
+  <tr><td>The same test again, 15 rounds, Dec 17, 2026</td><td>7.3&times; (6.5&ndash;7.5&times;)</td></tr>
   <tr><td>The whole program that draws the character</td><td>2,320 bytes</td></tr>
-  <tr><td>Output checked against the original, point by point, at 14 moments along the plan</td><td>byte-identical</td></tr>
+  <tr><td>Output checked against the original, point by point, at 14 moments along the plan</td><td>0 index mismatches; no vertex value off by more than 0.0000009</td></tr>
   <tr><td>Deliberately corrupted programs thrown at the loader</td><td>4,000 &rarr; 0 crashes</td></tr>
   <tr><td>Full proof suite, one command (<code>./test.sh</code>), six gates</td><td>~90 s, all green</td></tr>
 </table>
 </div>
-<p style="font-size:13px;color:var(--faint);margin-top:2px">The current claim is the
-same-run pair, <b style="color:var(--dim);font-weight:600">7.0&times; and 7.5&times;</b>, inside a
-6&ndash;10&times; band. The 10.0&times; row is one recorded run against a stored baseline, not a
-same-run ratio. <b style="color:var(--dim);font-weight:600">The live demo above reports its own
+<p style="font-size:13px;color:var(--faint);margin-top:2px">Both engines are timed in
+the same run. <b style="color:var(--dim);font-weight:600">The live demo above reports its own
 timings on yours</b> and measures the GeoV baseline in the same frame, so the multiple it
-shows will differ from both.</p>
+shows will differ from these.</p>
 
 <h2>What this does not prove</h2>
 <div class="honest">

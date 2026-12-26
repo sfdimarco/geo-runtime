@@ -38,7 +38,7 @@ ceiling arithmetic below is untouched — and the reference character's ceiling
 *falls* 5,787 → 5,043 because two 27×27 lofts became two 21×17 hands.
 
 ⚠ **GeoV has no profiled hand.** A cast that uses one is outside the
-byte-for-byte validate gate, which compares against GeoV's own engine. This is
+validate gate, which compares against GeoV's own engine. This is
 the first thing `.geo` can express that the engine it was ported from cannot.
 
 ## What v0 deliberately cannot express
